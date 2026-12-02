@@ -14,7 +14,7 @@ models = [
     'test-game',
     'test-game2',
     'dodge-6-lines',
-    'dodge-6-lines-position'
+    'dodge-6-lines-position',
     'attacker-one-defender',
 ]
 
@@ -32,6 +32,8 @@ with open('log.csv', mode='w') as log:
         command = f'python3 -m paynt {model_path}'
         result = subprocess.run(command, shell=True, capture_output=True, text=True)
         error = result.stderr
+        if not error:
+            print(result.stdout)
 
         game = 0
         states_left = None
